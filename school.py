@@ -51,6 +51,10 @@ class IStatisticsStrategy(ABC):
     def calculate(self, grades: list[Grade]) -> float:
         pass
 
+class IStatisticsMean(ABC):
+    @abstractmethod
+    def get_student_average(self, student: Student) -> float:
+        pass
 
 class INotifier(ABC):
     """Абстракция канала уведомлений."""
@@ -139,7 +143,7 @@ class PerformanceMonitorService:
     """Отвечает только за контроль порога успеваемости и запуск уведомлений."""
     def __init__(
         self,
-        stats_service: StatisticsService,
+        stats_service: IStatisticsMean,
         notifiers: list[INotifier],
         threshold: float = 3.5
     ) -> None:
