@@ -121,7 +121,7 @@ class GradeBookService:
             listener(grade)
 
 
-class StatisticsService:
+class StatisticsService(IStatisticsMean):
     """Отвечает только за расчёт показателей на основе переданной стратегии."""
     def __init__(self, repository: IGradeRepository, strategy: IStatisticsStrategy) -> None:
         self._repository = repository
